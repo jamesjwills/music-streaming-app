@@ -1,0 +1,18 @@
+services:
+  app:
+    # build image from the Dockerfile from current directory
+    build: .
+    container_name: python_container
+    working_dir: /app
+    env_file: .env
+
+    # Mount runtime files from host into container
+    volumes:
+      - ./scripts:/app/scripts
+
+    # Start container in interactive shell mode
+    stdin_open: true
+    tty: true
+    # Command to run inside the container (interactive bash shell)
+    # This overrides the Dockerfile CMD
+    command: bash
